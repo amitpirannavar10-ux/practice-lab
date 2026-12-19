@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Automation Practice Lab</title>
+<style>
+:root{--bg:#f4f5fb;--card:#fff;--text:#1f2430;--muted:#6b7280;--bd:#e3e6ef;--pri:#5b5bf0;--pri2:#8b5cf6;--err:#dc2626;--ok:#16a34a;--soft:#eef0ff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1220;--card:#181c2e;--text:#e8eaf3;--muted:#9aa3b8;--bd:#2a2f45;--soft:#23284d;--pri:#8b8bff;color-scheme:dark}}
+*{box-sizing:border-box}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.5}
+header{background:linear-gradient(135deg,#5b5bf0,#8b5cf6 60%,#ec4899);color:#fff;padding:36px 24px 56px;text-align:center}
+header h1{margin:0;font-size:32px;letter-spacing:-.5px}header p{margin:6px 0 0;opacity:.9}
+main{max-width:1120px;margin:-32px auto 40px;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px}
+section{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px;box-shadow:0 4px 18px rgba(30,30,80,.07)}
+h2{margin:0 0 14px;font-size:17px}
+label{display:block;margin:10px 0 4px;font-size:13px;font-weight:600;color:var(--muted)}
+label:has(input[type=checkbox]),label:has(input[type=radio]){display:inline-flex;align-items:center;gap:8px;font-weight:500;color:var(--text);margin:8px 14px 4px 0}
+input:not([type=checkbox],[type=radio],[type=range],[type=file]),select,textarea{width:100%;padding:10px 12px;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--bd);border-radius:10px;outline:0;transition:.15s}
+input:focus,select:focus,textarea:focus{border-color:var(--pri);box-shadow:0 0 0 3px rgba(91,91,240,.2)}
+input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--pri)}
+button{font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:10px;padding:9px 16px;margin:6px 6px 6px 0;color:#fff;background:linear-gradient(135deg,var(--pri),var(--pri2));transition:.15s}
+button:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(91,91,240,.35)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+#reset-btn,.del{background:var(--soft);color:var(--pri)}
+.error{color:var(--err);font-size:12px;display:block;min-height:0}.ok{color:var(--ok);font-weight:600}
+#login-msg{min-height:22px;font-weight:600;margin:6px 0 0}
+small,#click-count,#dbl-msg,#right-msg,#file-name,#key-out,#slider-val{color:var(--muted)}
+#click-count{background:var(--soft);color:var(--pri);padding:2px 10px;border-radius:99px;font-weight:700}
+#hover-box{display:inline-block;padding:9px 16px;background:var(--soft);border-radius:10px;position:relative;margin:6px 6px 6px 0;font-weight:600}
+#tooltip{display:none;position:absolute;top:calc(100% + 6px);left:0;background:#222;color:#fff;padding:4px 10px;border-radius:8px;font-size:12px;white-space:nowrap;z-index:5}
+#hover-box:hover #tooltip{display:block}
+#toggle-box{padding:12px;background:var(--soft);border-radius:10px;margin-top:6px}
+#delayed{color:var(--ok);font-weight:600}
+table{width:100%;border-collapse:collapse;margin-top:10px;border:0}
+th,td{padding:9px 10px;text-align:left;border:0;border-bottom:1px solid var(--bd)}th{background:var(--soft);font-size:13px}
+#task-input{width:60%;display:inline-block;margin-right:6px}
+#drag-src,#drop-target{display:inline-flex;align-items:center;justify-content:center;width:120px;height:64px;border:2px dashed var(--pri);border-radius:12px;margin:8px 8px 8px 0;font-weight:600}
+#drag-src{background:var(--soft);cursor:grab}
+iframe{width:100%;border:1px solid var(--bd);border-radius:10px;margin:8px 0}
+a{color:var(--pri);font-weight:600}
+</style></head><body>
+<header><h1>Automation Practice Lab</h1><p>Playwright UI &amp; API testing playground</p></header>
+<main>
+
+<section id="login-section"><h2>1. Login (admin / Admin@123)</h2>
+<label for="username">Username</label><input id="username" name="username" placeholder="Enter username">
+<label for="password">Password</label><input id="password" type="password" placeholder="Enter password">
+<label><input type="checkbox" id="remember"> Remember me</label>
+<button id="login-btn" data-testid="login-button">Login</button>
+<p id="login-msg" role="alert"></p></section>
+
+<section id="form-section"><h2>2. Registration Form</h2>
+<label for="fullname">Full Name</label><input id="fullname" placeholder="Full name"><span class="error" id="err-name"></span>
+<label for="email">Email</label><input id="email" type="email" placeholder="Email address"><span class="error" id="err-email"></span>
+<label for="age">Age (18-60)</label><input id="age" type="number" placeholder="Age"><span class="error" id="err-age"></span>
+<label>Gender</label>
+<label><input type="radio" name="gender" value="male"> Male</label>
+<label><input type="radio" name="gender" value="female"> Female</label>
+<label><input type="radio" name="gender" value="other"> Other</label><span class="error" id="err-gender"></span>
+<label for="country">Country</label>
+<select id="country"><option value="">-- Select --</option><option value="IN">India</option><option value="US">USA</option><option value="UK">United Kingdom</option></select><span class="error" id="err-country"></span>
+<label for="skills">Skills (multi-select)</label>
+<select id="skills" multiple><option>Python</option><option>Java</option><option>JavaScript</option></select>
+<label for="bio">Bio (max 100)</label><textarea id="bio" maxlength="100" rows="2"></textarea><small id="bio-count">0/100</small>
+<label for="dob">Date of Birth</label><input id="dob" type="date">
+<label><input type="checkbox" id="terms"> I accept the terms</label><span class="error" id="err-terms"></span>
+<button id="submit-btn">Submit</button> <button id="reset-btn" type="button">Reset</button>
+<p id="form-success" class="ok"></p></section>
+
+<section id="buttons-section"><h2>3. Mouse Actions</h2>
+<button id="click-btn">Click me</button> <span id="click-count">0</span>
+<button id="dbl-btn">Double click me</button> <span id="dbl-msg"></span>
+<button id="right-btn">Right click me</button> <span id="right-msg"></span><br><br>
+<div id="hover-box">Hover here<span id="tooltip">Tooltip text</span></div>
+<button id="disabled-btn" disabled>Disabled button</button>
+<label><input type="checkbox" id="enable-toggle"> Enable button</label></section>
+
+<section id="dialog-section"><h2>4. Dialogs</h2>
+<button id="alert-btn">Alert</button> <button id="confirm-btn">Confirm</button> <button id="prompt-btn">Prompt</button>
+<p id="dialog-result"></p></section>
+
+<section id="dynamic-section"><h2>5. Dynamic Elements</h2>
+<button id="load-btn">Load (3s delay)</button> <p id="loading" style="display:none">Loading...</p><p id="delayed" style="display:none">Loaded content!</p>
+<button id="toggle-btn">Toggle box</button><div id="toggle-box">I am visible</div></section>
+
+<section id="table-section"><h2>6. Task Table</h2>
+<input id="task-input" placeholder="New task"> <button id="add-task">Add</button> <span class="error" id="err-task"></span>
+<table border="1" id="task-table" cellpadding="4"><thead><tr><th>#</th><th>Task</th><th>Action</th></tr></thead><tbody>
+<tr><td>1</td><td>Learn Playwright</td><td><button class="del">Delete</button></td></tr>
+<tr><td>2</td><td>Build framework</td><td><button class="del">Delete</button></td></tr></tbody></table></section>
+
+<section id="misc-section"><h2>7. Upload, Drag-Drop, Frame, Tab, Keyboard, Slider</h2>
+<label for="file-input">Upload file</label><input type="file" id="file-input"> <span id="file-name"></span><br>
+<div id="drag-src" draggable="true">Drag me</div><div id="drop-target">Drop here</div><br>
+<iframe id="demo-frame" title="demo frame" height="60" srcdoc="<button id='frame-btn' onclick=&quot;document.getElementById('frame-msg').innerText='Frame clicked'&quot;>Frame button</button> <span id='frame-msg'></span>"></iframe><br>
+<a id="popup-link" href="/popup" target="_blank">Open popup tab</a><br>
+<label for="key-input">Press a key</label><input id="key-input"> <span id="key-out"></span><br>
+<label for="slider">Slider</label><input type="range" id="slider" min="0" max="100" value="50"> <span id="slider-val">50</span></section>
+
+</main>
+<script>
+const $=id=>document.getElementById(id);
+$('login-btn').onclick=async()=>{
+ const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:$('username').value,password:$('password').value})});
+ const d=await r.json();
+ $('login-msg').textContent=r.ok?'Welcome, '+$('username').value+'!':(r.status==400?'Username and password required':'Invalid credentials');
+ $('login-msg').className=r.ok?'ok':'error';
+};
+$('bio').oninput=()=>$('bio-count').textContent=$('bio').value.length+'/100';
+$('submit-btn').onclick=()=>{
+ const e={};const n=$('fullname').value.trim(),a=$('age').value;
+ if(n.length<2||n.length>30)e.name='Name must be 2-30 characters';
+ if(!/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test($('email').value))e.email='Invalid email';
+ if(a===''||!Number.isInteger(+a)||+a<18||+a>60)e.age='Age must be 18-60';
+ if(!document.querySelector('input[name=gender]:checked'))e.gender='Select gender';
+ if(!$('country').value)e.country='Select country';
+ if(!$('terms').checked)e.terms='Accept terms';
+ for(const k of ['name','email','age','gender','country','terms'])$('err-'+k).textContent=e[k]||'';
+ $('form-success').textContent=Object.keys(e).length?'':'Registration successful for '+n;
+};
+$('reset-btn').onclick=()=>{document.querySelectorAll('#form-section input,#form-section textarea').forEach(i=>{i.type=='checkbox'||i.type=='radio'?i.checked=false:i.value=''});$('country').value='';$('form-success').textContent='';document.querySelectorAll('#form-section .error').forEach(s=>s.textContent='')};
+let c=0;$('click-btn').onclick=()=>$('click-count').textContent=++c;
+$('dbl-btn').ondblclick=()=>$('dbl-msg').textContent='Double clicked';
+$('right-btn').oncontextmenu=e=>{e.preventDefault();$('right-msg').textContent='Right clicked'};
+$('enable-toggle').onchange=e=>$('disabled-btn').disabled=!e.target.checked;
+$('disabled-btn').onclick=()=>$('disabled-btn').textContent='Now clicked';
+$('alert-btn').onclick=()=>{alert('Hello Alert');$('dialog-result').textContent='Alert closed'};
+$('confirm-btn').onclick=()=>$('dialog-result').textContent=confirm('Are you sure?')?'Confirmed':'Cancelled';
+$('prompt-btn').onclick=()=>{const v=prompt('Your name?');$('dialog-result').textContent=v===null?'Prompt cancelled':'Hello, '+v};
+$('load-btn').onclick=()=>{$('loading').style.display='block';$('delayed').style.display='none';setTimeout(()=>{$('loading').style.display='none';$('delayed').style.display='block'},3000)};
+$('toggle-btn').onclick=()=>{const b=$('toggle-box');b.style.display=b.style.display=='none'?'block':'none'};
+$('add-task').onclick=()=>{const v=$('task-input').value.trim();$('err-task').textContent=v?'':'Task cannot be empty';if(!v)return;
+ const t=document.querySelector('#task-table tbody');const r=t.insertRow();r.innerHTML=`<td>${t.rows.length}</td><td></td><td><button class="del">Delete</button></td>`;r.cells[1].textContent=v;$('task-input').value=''};
+$('task-table').onclick=e=>{if(e.target.classList.contains('del'))e.target.closest('tr').remove()};
+$('file-input').onchange=e=>$('file-name').textContent=e.target.files[0]?e.target.files[0].name:'';
+$('drag-src').ondragstart=e=>e.dataTransfer.setData('text','x');
+$('drop-target').ondragover=e=>e.preventDefault();
+$('drop-target').ondrop=e=>{e.preventDefault();$('drop-target').textContent='Dropped!'};
+$('key-input').onkeydown=e=>$('key-out').textContent='Key: '+e.key;
+$('slider').oninput=e=>$('slider-val').textContent=e.target.value;
+</script></body></html>
