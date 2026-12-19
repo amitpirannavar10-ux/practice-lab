@@ -1,6 +1,0 @@
-12:30:48 | WARNING | test | RESULT: SKIPPED
-12:30:49 | INFO    | test | ===== START: test_fill_registration_form[chromium] =====
-12:30:49 | INFO    | test | Setup: opening login page
-12:30:59 | INFO    | test | RESULT: PASSED
-12:30:59 | INFO    | test | Teardown: clearing cookies and browser storage
-12:30:59 | INFO    | test | ===== END: test_fill_registration_form[chromium] =====

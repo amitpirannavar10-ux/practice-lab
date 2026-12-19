@@ -1,6 +1,0 @@
-flask
-playwright
-pytest
-pytest-playwright
-requests
-allure-pytest

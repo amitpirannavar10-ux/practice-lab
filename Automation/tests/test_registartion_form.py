@@ -5,7 +5,6 @@ from pages.registration_form import Registration_form
 
 
 
-@pytest.mark.skip
 def test_verify_registration_text(page:Page):
     registration_form = Registration_form(page)
     registration_form.check_registration_text_visible()
