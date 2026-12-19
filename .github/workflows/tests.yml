@@ -25,7 +25,7 @@ jobs:
           cache: pip
 
       - name: Install Python dependencies
-        run: pip install -r ../requirements.txt     # CHANGED: requirements.txt is in the repo root
+        run: pip install -r requirements.txt     # CHANGED: requirements.txt is in the repo root
 
       - name: Install Playwright browser
         run: playwright install --with-deps chromium
