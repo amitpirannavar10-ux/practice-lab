@@ -1,10 +1,7 @@
-from encodings import search_function
-from pydoc import pager
-from time import time
+import time
 
 from playwright.sync_api import Page, expect
 from pages.base_page import BasePage
-from pages.dashboard_page import DashboardPage
 
 
 class Registration_form(BasePage):
@@ -29,6 +26,36 @@ class Registration_form(BasePage):
         self.gender_error = page.locator("#err-gender")
         self.gender_selection = page.get_by_label("Male")
         self.radio_button = page.locator("[type='radio']")
+        self.reset_button = page.locator("#reset-btn")
+
+    def reset_registration_form(self):
+        self.submit_button.click()
+        time.sleep(5)
+        expect(self.gender_error).to_be_visible()
+        self.reset_button.click()
+        self.gender_error.is_hidden()
+
+    def bio_text_entry(self):
+        self.bio.fill("10kewfnjgfndjfnjfnsdnmscnmsdcvnmscnmscmscvnmsnmdnmdnmnmdfnmfnmsdfnsmdfnmsfnmsfdnmdfnsmdfnsmdfnmsdfnms")
+        value = self.bio.input_value()
+        print(value)
+        return expect(self.bio).to_have_value(value)
+
+    def terms_accepted(self):
+        self.terms.check()
+        return self.terms.is_checked()
+
+    def multi_selection(self):
+        self.skills.select_option(["Python","Java","JavaScript"])
+        expect(self.skills).to_have_values(["Python","Java","JavaScript"])
+
+    def select_country(self):
+        #self.country_selection.select_option(label="India")
+        #self.country_selection.select_option(value="IN")
+        self.country_selection.select_option(index=1)
+        value  = self.country_selection.nth(0).input_value()
+        print(value)
+        return expect(self.country_selection.nth(0)).to_have_value(value)
 
     def radio_button_selection(self):
         for i in range(self.radio_button.count()):

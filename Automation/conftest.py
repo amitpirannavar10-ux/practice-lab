@@ -179,12 +179,8 @@ def setup_teardown(page):
     yield  # ---------- the test runs here ----------
 
     # ---------- TEARDOWN: runs after every UI test, even if it failed ----------
-    log.info("Teardown: clearing cookies and browser storage")
-    page.context.clear_cookies()
-    try:
-        page.evaluate("localStorage.clear(); sessionStorage.clear()")
-    except Exception:
-        pass
+    log.info("Teardown: closing the browser")
+    page.close()
 
 
 # ---------- Allure reporting ----------
