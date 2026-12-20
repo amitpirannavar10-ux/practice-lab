@@ -1,4 +1,0 @@
-INFO     test:conftest.py:155 ===== START: test_all_gender_selection[chromium] =====
-INFO     test:conftest.py:176 Setup: opening login page
-INFO     test:conftest.py:182 Teardown: clearing cookies and browser storage
-INFO     test:conftest.py:157 ===== END: test_all_gender_selection[chromium] =====
