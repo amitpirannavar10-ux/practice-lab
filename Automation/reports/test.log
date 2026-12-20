@@ -1,0 +1,5 @@
+10:13:35 | INFO    | test | ===== START: test_all_gender_selection[chromium] =====
+10:13:35 | INFO    | test | Setup: opening login page
+10:14:00 | INFO    | test | RESULT: PASSED
+10:14:00 | INFO    | test | Teardown: clearing cookies and browser storage
+10:14:00 | INFO    | test | ===== END: test_all_gender_selection[chromium] =====

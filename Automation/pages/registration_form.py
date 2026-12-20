@@ -1,4 +1,6 @@
 from encodings import search_function
+from pydoc import pager
+from time import time
 
 from playwright.sync_api import Page, expect
 from pages.base_page import BasePage
@@ -23,6 +25,56 @@ class Registration_form(BasePage):
         self.terms = page.locator("#terms")
         self.submit_button = page.locator("#submit-btn")
         self.form_success = page.locator("#form-success")
+        self.error_message = page.locator(".error")
+        self.gender_error = page.locator("#err-gender")
+        self.gender_selection = page.get_by_label("Male")
+        self.radio_button = page.locator("[type='radio']")
+
+    def radio_button_selection(self):
+        for i in range(self.radio_button.count()):
+            if self.radio_button.nth(i).is_checked():
+                self.radio_button.nth(i).uncheck()
+                self.page.wait_for_timeout(5000)
+            else:
+                self.radio_button.nth(i).check()
+                self.page.wait_for_timeout(5000)
+        return self
+
+    def male_gender_selection(self):
+        self.gender_selection.check()
+        self.gender_error.is_checked()
+        expect(self.gender_selection).to_be_checked()
+        return self
+
+
+    def no_gender_selection(self):
+        expect(self.gender_error).to_have_text("Select gender")
+        return self
+
+    def fill_full_name_with_31_characters(self):
+        self.full_name.fill("qwsedrftgyhujikolpjuhygtfrdeswa")
+        self.submit_button.click()
+        expect(self.page.locator("#err-name")).to_have_text("Name must be 2-30 characters")
+        return self
+
+
+    def expect_empty_form_errors(self):
+        expect(self.error_message).to_have_text([
+            "Name must be 2-30 characters",
+            "Invalid email",
+            "Age must be 18-60",
+            "Select gender",
+            "Select country",
+            "Accept terms",
+            "",
+        ])
+        return self
+
+    def fill_full_name_with_one_character(self):
+        self.full_name.fill("A")
+        self.submit_button.click()  # triggers the validation
+        expect(self.page.locator("#err-name")).to_have_text("Name must be 2-30 characters")
+        return self
 
 
     def check_registration_text_visible(self):
@@ -75,7 +127,7 @@ class Registration_form(BasePage):
         self.submit_button.click()
         return expect(self.form_success).to_have_text("Registration successful for Amit")
 
-
-
+    def submit_form(self):
+        return  self.submit_button.click()
 
 
