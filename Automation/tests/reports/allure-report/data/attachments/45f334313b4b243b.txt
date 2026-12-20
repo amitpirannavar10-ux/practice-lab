@@ -1,4 +1,0 @@
-[32mINFO    [0m test:conftest.py:155 ===== START: test_gender_selection[chromium] =====
-[32mINFO    [0m test:conftest.py:176 Setup: opening login page
-[32mINFO    [0m test:conftest.py:182 Teardown: closing the browser
-[32mINFO    [0m test:conftest.py:157 ===== END: test_gender_selection[chromium] =====
