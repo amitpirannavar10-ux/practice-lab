@@ -1,7 +1,6 @@
 import pytest
 from playwright._impl import page
 from playwright.sync_api import expect,Page
-
 from pages import registration_form
 from pages.registration_form import Registration_form
 
@@ -52,6 +51,35 @@ def test_all_gender_selection(page:Page):
     registration_form = Registration_form(page)
     registration_form.radio_button_selection()
     page.wait_for_timeout(10000)
+
+def test_select_country(page:Page):
+    registration_form = Registration_form(page)
+    registration_form.select_country()
+    page.wait_for_timeout(5000)
+
+def test_select_skill(page:Page):
+    registration_form = Registration_form(page)
+    registration_form.multi_selection()
+    page.wait_for_timeout(5000)
+
+def test_terms(page:Page):
+    registration_form = Registration_form(page)
+    registration_form.terms_accepted()
+    page.wait_for_timeout(5000)
+
+def test_bio_text(page:Page):
+    registration_form = Registration_form(page)
+    registration_form.bio_text_entry()
+    page.wait_for_timeout(5000)
+
+def test_reset_registration_form(page:Page):
+    registration_form = Registration_form(page)
+    registration_form.reset_registration_form()
+    page.wait_for_timeout(10000)
+
+
+
+
 
 
 
