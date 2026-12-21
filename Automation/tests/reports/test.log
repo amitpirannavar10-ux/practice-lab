@@ -1,30 +1,10 @@
-18:49:46 | INFO    | test | ===== START: test_mouse_actions[chromium] =====
-18:49:46 | INFO    | test | Setup: opening login page
-18:49:51 | INFO    | test | RESULT: PASSED
-18:49:51 | INFO    | test | Teardown: closing the browser
-18:49:51 | INFO    | test | ===== END: test_mouse_actions[chromium] =====
-18:49:52 | INFO    | test | ===== START: test_double_click[chromium] =====
-18:49:52 | INFO    | test | Setup: opening login page
-18:49:57 | INFO    | test | RESULT: PASSED
-18:49:57 | INFO    | test | Teardown: closing the browser
-18:49:57 | INFO    | test | ===== END: test_double_click[chromium] =====
-18:49:57 | INFO    | test | ===== START: test_right_click[chromium] =====
-18:49:57 | INFO    | test | Setup: opening login page
-18:49:57 | INFO    | test | RESULT: PASSED
-18:49:57 | INFO    | test | Teardown: closing the browser
-18:49:57 | INFO    | test | ===== END: test_right_click[chromium] =====
-18:49:57 | INFO    | test | ===== START: test_hover_button[chromium] =====
-18:49:57 | INFO    | test | Setup: opening login page
-18:50:02 | INFO    | test | RESULT: PASSED
-18:50:02 | INFO    | test | Teardown: closing the browser
-18:50:02 | INFO    | test | ===== END: test_hover_button[chromium] =====
-18:50:03 | INFO    | test | ===== START: test_disable_button[chromium] =====
-18:50:03 | INFO    | test | Setup: opening login page
-18:50:08 | INFO    | test | RESULT: PASSED
-18:50:08 | INFO    | test | Teardown: closing the browser
-18:50:08 | INFO    | test | ===== END: test_disable_button[chromium] =====
-18:50:08 | INFO    | test | ===== START: test_enable_button[chromium] =====
-18:50:08 | INFO    | test | Setup: opening login page
-18:50:13 | INFO    | test | RESULT: PASSED
-18:50:13 | INFO    | test | Teardown: closing the browser
-18:50:13 | INFO    | test | ===== END: test_enable_button[chromium] =====
+09:27:24 | INFO    | test | ===== START: test_dynamic_elements_page[chromium] =====
+09:27:24 | INFO    | test | Setup: opening login page
+09:27:34 | INFO    | test | RESULT: PASSED
+09:27:34 | INFO    | test | Teardown: closing the browser
+09:27:34 | INFO    | test | ===== END: test_dynamic_elements_page[chromium] =====
+09:27:34 | INFO    | test | ===== START: test_toggle_button_action[chromium] =====
+09:27:34 | INFO    | test | Setup: opening login page
+09:27:37 | INFO    | test | RESULT: PASSED
+09:27:37 | INFO    | test | Teardown: closing the browser
+09:27:37 | INFO    | test | ===== END: test_toggle_button_action[chromium] =====
