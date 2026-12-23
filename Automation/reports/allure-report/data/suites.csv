@@ -1,2 +1,5 @@
 "DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
-"","10173","test_confirm_alert_button_action[chromium]","tests","2026-12-21","failed","2026-12-21","","test_alert_actions","",""
+"","5051","test_keyboard_click[chromium]","tests","2026-12-23","passed","2026-12-23","TestFileUploaded","test_file_upload","",""
+"","5063","test_frame_click[chromium]","tests","2026-12-23","passed","2026-12-23","TestFileUploaded","test_file_upload","",""
+"","5039","test_upload_files[chromium]","tests","2026-12-23","passed","2026-12-23","TestFileUploaded","test_file_upload","",""
+"","5075","test_drag_and_drop[chromium]","tests","2026-12-23","passed","2026-12-23","TestFileUploaded","test_file_upload","",""

@@ -1,0 +1,4 @@
+[32mINFO    [0m test:conftest.py:157 ===== START: test_keyboard_click[chromium] =====
+[32mINFO    [0m test:conftest.py:178 Setup: opening login page
+[32mINFO    [0m test:conftest.py:184 Teardown: closing the browser
+[32mINFO    [0m test:conftest.py:159 ===== END: test_keyboard_click[chromium] =====

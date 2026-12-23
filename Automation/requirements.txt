@@ -4,3 +4,4 @@ pytest
 pytest-playwright
 requests
 allure-pytest
+pytest-dependency

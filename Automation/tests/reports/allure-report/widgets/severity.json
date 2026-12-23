@@ -1,1 +1,1 @@
-[{"uid":"cb631a91bf357e65","name":"test_dynamic_elements_page[chromium]","time":{"start":1797825444625,"stop":1797825454706,"duration":10081},"status":"passed","severity":"normal"},{"uid":"2aac6d2d6b68dc6e","name":"test_toggle_button_action[chromium]","time":{"start":1797825454972,"stop":1797825457221,"duration":2249},"status":"passed","severity":"normal"}]
+[{"uid":"ed5ce491598d2545","name":"test_upload_files[chromium]","time":{"start":1798018799390,"stop":1798018799392,"duration":2},"status":"broken","severity":"normal"}]

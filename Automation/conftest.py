@@ -11,10 +11,12 @@ from typing import cast
 import allure
 import pytest
 import requests
+from playwright._impl.utils.whatwg_url import URL
 from pytest_playwright.pytest_playwright import page
 
 from pages.login_page import LoginPage
 from utils.logger import get_logger
+from playwright.sync_api import Browser, Playwright
 
 log = get_logger("test")
 
@@ -181,7 +183,6 @@ def setup_teardown(page):
     # ---------- TEARDOWN: runs after every UI test, even if it failed ----------
     log.info("Teardown: closing the browser")
     page.close()
-
 
 # ---------- Allure reporting ----------
 @pytest.fixture(autouse=True)

@@ -1,0 +1,5 @@
+[32mINFO    [0m test:conftest.py:155 ===== START: test_upload_files[chromium] =====
+[32mINFO    [0m test:conftest.py:176 Setup: opening login page
+[32mINFO    [0m test:conftest.py:182 Teardown: closing the browser
+[32mINFO    [0m test:conftest.py:157 ===== END: test_upload_files[chromium] =====
+[33mWARNING [0m test:conftest.py:206 Could not attach artifacts: Page.screenshot: Target page, context or browser has been closed

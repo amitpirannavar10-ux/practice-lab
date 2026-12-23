@@ -1,3 +1,2 @@
 "DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
-"","10081","test_dynamic_elements_page[chromium]","tests","2026-12-21","passed","2026-12-21","","test_dynamic_elements","",""
-"","2249","test_toggle_button_action[chromium]","tests","2026-12-21","passed","2026-12-21","","test_dynamic_elements","",""
+"","2","test_upload_files[chromium]","tests","2026-12-23","broken","2026-12-23","TestFileUploaded","test_file_upload","",""
