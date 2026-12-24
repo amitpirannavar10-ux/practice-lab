@@ -1,6 +1,20 @@
-15:09:59 | INFO    | test | ===== START: test_upload_files[chromium] =====
-15:09:59 | INFO    | test | Setup: opening login page
-15:09:59 | ERROR   | test | RESULT: FAILED | .venv/lib/python3.15/site-packages/playwright/_impl/element_handle.py:616: FileNotFoundError
-15:09:59 | INFO    | test | Teardown: closing the browser
-15:09:59 | INFO    | test | ===== END: test_upload_files[chromium] =====
-15:09:59 | WARNING | test | Could not attach artifacts: Page.screenshot: Target page, context or browser has been closed
+09:28:29 | INFO    | test | ===== START: test_upload_files[chromium] =====
+09:28:29 | INFO    | test | Setup: opening login page
+09:28:34 | INFO    | test | RESULT: PASSED
+09:28:34 | INFO    | test | Teardown: closing the browser
+09:28:34 | INFO    | test | ===== END: test_upload_files[chromium] =====
+09:28:34 | INFO    | test | ===== START: test_drag_and_drop[chromium] =====
+09:28:34 | INFO    | test | Setup: opening login page
+09:28:40 | INFO    | test | RESULT: PASSED
+09:28:40 | INFO    | test | Teardown: closing the browser
+09:28:40 | INFO    | test | ===== END: test_drag_and_drop[chromium] =====
+09:28:40 | INFO    | test | ===== START: test_frame_click[chromium] =====
+09:28:40 | INFO    | test | Setup: opening login page
+09:28:45 | INFO    | test | RESULT: PASSED
+09:28:45 | INFO    | test | Teardown: closing the browser
+09:28:45 | INFO    | test | ===== END: test_frame_click[chromium] =====
+09:28:45 | INFO    | test | ===== START: test_keyboard_click[chromium] =====
+09:28:45 | INFO    | test | Setup: opening login page
+09:28:50 | INFO    | test | RESULT: PASSED
+09:28:50 | INFO    | test | Teardown: closing the browser
+09:28:50 | INFO    | test | ===== END: test_keyboard_click[chromium] =====
